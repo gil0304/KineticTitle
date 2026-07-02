@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KineticTitle.css — Titles that move like cinema.</title>
+  <link rel="stylesheet" href="../dist/kinetic-title.css">
+  <link rel="stylesheet" href="assets/demo.css">
+  <style>
+    /* デモページ都合の調整: ヒーローの長いタイトルが折り返さないように */
+    .hero .kt-display { font-size: clamp(2.4rem, 8.5vw, 8.5rem); }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== Hero ==================== -->
+  <section class="hero">
+    <h1 id="hero-title" class="kt-title kt-cinema kt-display">KineticTitle.css</h1>
+    <p class="hero-tagline">Titles that move like cinema.</p>
+    <nav class="hero-nav">
+      <button class="btn" onclick="KineticTitle.replay('#hero-title')">▶ Replay</button>
+      <a class="btn" href="#gallery">Effect Gallery</a>
+      <a class="btn" href="#scroll">Scroll Demo</a>
+      <a class="btn" href="#split">Split Demo</a>
+      <a class="btn" href="#react">React</a>
+      <a class="btn" href="#usecases">Use Cases</a>
+    </nav>
+  </section>
+
+  <!-- ==================== Effect Gallery ==================== -->
+  <section id="gallery">
+    <p class="section-label">Effects</p>
+    <h2 class="section-title">Effect Gallery</h2>
+    <p class="section-lead">クラスを付けるだけで、タイトルが映像のように動く。各カードの Replay で何度でも再生できます。</p>
+
+    <div class="gallery">
+
+      <div class="card">
+        <div class="card-stage">
+          <h3 id="fx-blur-in" class="kt-title kt-blur-in kt-on-scroll">MEMORY ROOM</h3>
+        </div>
+        <div class="card-head">
+          <h3 class="card-name">Blur In <span class="card-class">.kt-blur-in</span></h3>
+          <button class="btn" onclick="KineticTitle.replay('#fx-blur-in')">Replay</button>
+        </div>
+        <p class="card-desc">ぼけた文字が徐々にピントが合うように表示される。静かな展示・写真作品向け。</p>
+        <pre class="code">&lt;h1 class="kt-title kt-blur-in"&gt;MEMORY ROOM&lt;/h1&gt;</pre>
+      </div>
+
+      <div class="card">
+        <div class="card-stage">
+          <h3 id="fx-cinema" class="kt-title kt-cinema kt-on-scroll">LAST TRAIN</h3>
+        </div>
+        <div class="card-head">
+          <h3 class="card-name">Cinema <span class="card-class">.kt-cinema</span></h3>
+          <button class="btn" onclick="KineticTitle.replay('#fx-cinema')">Replay</button>
+        </div>
+        <p class="card-desc">映画タイトルのように、字間が詰まりながらゆっくり現れる。</p>
+        <pre class="code">&lt;h1 class="kt-title kt-cinema"&gt;LAST TRAIN&lt;/h1&gt;</pre>
+      </div>
+
+      <div class="card">
+        <div class="card-stage">
+          <h3 id="fx-glitch" class="kt-title kt-glitch kt-on-scroll">404 NOT FOUND</h3>
+        </div>
+        <div class="card-head">
+          <h3 class="card-name">Glitch <span class="card-class">.kt-glitch</span></h3>
+          <button class="btn" onclick="KineticTitle.replay('#fx-glitch')">Replay</button>
+        </div>
+        <p class="card-desc">色ズレとノイズで一瞬乱れてから表示される。SF・エラー演出向け。</p>
+        <pre class="code">&lt;h1 class="kt-title kt-glitch"&gt;404 NOT FOUND&lt;/h1&gt;</pre>
+      </div>
+
+      <div class="card">
+        <div class="card-stage">
+          <h3 id="fx-slide-up" class="kt-title kt-slide-up kt-on-scroll">About</h3>
+        </div>
+        <div class="card-head">
+          <h3 class="card-name">Slide Up <span class="card-class">.kt-slide-up</span></h3>
+          <button class="btn" onclick="KineticTitle.replay('#fx-slide-up')">Replay</button>
+        </div>
+        <p class="card-desc">下から上に滑り込む、どこでも使える汎用エフェクト。</p>
+        <pre class="code">&lt;h2 class="kt-title kt-slide-up"&gt;About&lt;/h2&gt;</pre>
+      </div>
+
+      <div class="card">
+        <div class="card-stage">
+          <h3 id="fx-letter" class="kt-title kt-letter kt-on-scroll" data-kt-split>Kinetic Title</h3>
+        </div>
+        <div class="card-head">
+          <h3 class="card-name">Letter <span class="card-class">.kt-letter</span></h3>
+          <button class="btn" onclick="KineticTitle.replay('#fx-letter')">Replay</button>
+        </div>
+        <p class="card-desc">一文字ずつ順番に表示される。<code>data-kt-split</code> で自動分割。</p>
+        <pre class="code">&lt;h1 class="kt-title kt-letter" data-kt-split&gt;
+  Kinetic Title
+&lt;/h1&gt;</pre>
+      </div>
+
+      <div class="card">
+        <div class="card-stage">
+          <h3 id="fx-split" class="kt-title kt-split kt-on-scroll" data-kt-split>Gallery Room</h3>
+        </div>
+        <div class="card-head">
+          <h3 class="card-name">Split <span class="card-class">.kt-split</span></h3>
+          <button class="btn" onclick="KineticTitle.replay('#fx-split')">Replay</button>
+        </div>
+        <p class="card-desc">左右に分かれた文字が中央にぴったり揃う。</p>
+        <pre class="code">&lt;h1 class="kt-title kt-split" data-kt-split&gt;
+  Gallery Room
+&lt;/h1&gt;</pre>
+      </div>
+
+      <div class="card">
+        <div class="card-stage">
+          <h3 id="fx-stretch" class="kt-title kt-stretch kt-on-scroll">PORTFOLIO</h3>
+        </div>
+        <div class="card-head">
+          <h3 class="card-name">Stretch <span class="card-class">.kt-stretch</span></h3>
+          <button class="btn" onclick="KineticTitle.replay('#fx-stretch')">Replay</button>
+        </div>
+        <p class="card-desc">縦に伸びた文字が定位置に収まる。雑誌・ポスター風。</p>
+        <pre class="code">&lt;h1 class="kt-title kt-stretch"&gt;PORTFOLIO&lt;/h1&gt;</pre>
+      </div>
+
+      <div class="card">
+        <div class="card-stage">
+          <h3 id="fx-rotate" class="kt-title kt-rotate kt-on-scroll">SUMMER WORKS</h3>
+        </div>
+        <div class="card-head">
+          <h3 class="card-name">Rotate <span class="card-class">.kt-rotate</span></h3>
+          <button class="btn" onclick="KineticTitle.replay('#fx-rotate')">Replay</button>
+        </div>
+        <p class="card-desc">少し回転しながら出現する。カジュアル・ポップな作品向け。</p>
+        <pre class="code">&lt;h1 class="kt-title kt-rotate"&gt;SUMMER WORKS&lt;/h1&gt;</pre>
+      </div>
+
+      <div class="card">
+        <div class="card-stage">
+          <h3 id="fx-mask" class="kt-title kt-mask-reveal kt-on-scroll">EXHIBITION</h3>
+        </div>
+        <div class="card-head">
+          <h3 class="card-name">Mask Reveal <span class="card-class">.kt-mask-reveal</span></h3>
+          <button class="btn" onclick="KineticTitle.replay('#fx-mask')">Replay</button>
+        </div>
+        <p class="card-desc">マスクで隠された状態から横方向に表示される。高級感のあるLP向け。</p>
+        <pre class="code">&lt;h1 class="kt-title kt-mask-reveal"&gt;EXHIBITION&lt;/h1&gt;</pre>
+      </div>
+
+      <div class="card">
+        <div class="card-stage">
+          <h3 id="fx-pop" class="kt-title kt-pop kt-on-scroll">NEW</h3>
+        </div>
+        <div class="card-head">
+          <h3 class="card-name">Pop <span class="card-class">.kt-pop</span></h3>
+          <button class="btn" onclick="KineticTitle.replay('#fx-pop')">Replay</button>
+        </div>
+        <p class="card-desc">短く軽い動きでポンと表示される。ラベルや小見出しに。</p>
+        <pre class="code">&lt;p class="kt-title kt-pop"&gt;NEW&lt;/p&gt;</pre>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== Scroll Demo ==================== -->
+  <section id="scroll" class="scroll-demo">
+    <div class="scroll-block">
+      <p class="section-label">Scroll</p>
+      <h2 class="section-title">Scroll Demo</h2>
+      <p class="section-lead" style="margin:0">
+        <code>kt-on-scroll</code> を付けると、見出しが表示領域に入ったタイミングでアニメーションが始まります。<br>
+        このまま下にスクロールしてください。
+      </p>
+    </div>
+
+    <div class="scroll-block">
+      <h2 class="kt-title kt-slide-up kt-lg kt-on-scroll">Chapter 01</h2>
+      <p class="hint">.kt-slide-up.kt-on-scroll</p>
+    </div>
+
+    <div class="scroll-block">
+      <h2 class="kt-title kt-blur-in kt-lg kt-on-scroll" data-kt-threshold="0.5">Chapter 02</h2>
+      <p class="hint">.kt-blur-in — data-kt-threshold="0.5"</p>
+    </div>
+
+    <div class="scroll-block">
+      <h2 class="kt-title kt-cinema kt-lg kt-on-scroll">Chapter 03</h2>
+      <p class="hint">.kt-cinema.kt-on-scroll</p>
+    </div>
+
+    <div class="scroll-block">
+      <h2 class="kt-title kt-letter kt-lg kt-on-scroll" data-kt-split data-kt-once="false">EVERY TIME</h2>
+      <p class="hint">data-kt-once="false" — 表示されるたびに再生</p>
+    </div>
+  </section>
+
+  <!-- ==================== Split Demo ==================== -->
+  <section id="split">
+    <p class="section-label">Split</p>
+    <h2 class="section-title">Split Demo</h2>
+    <p class="section-lead">
+      <code>data-kt-split</code> でテキストを自動分割します。分割タイプを切り替えて動きの違いを確認できます。
+    </p>
+
+    <div class="split-toggle">
+      <button class="btn is-active" data-split-mode="chars" onclick="setSplitMode('chars')">chars</button>
+      <button class="btn" data-split-mode="words" onclick="setSplitMode('words')">words</button>
+      <button class="btn" data-split-mode="lines" onclick="setSplitMode('lines')">lines</button>
+      <button class="btn" onclick="KineticTitle.replay('#split-demo-title')">▶ Replay</button>
+    </div>
+
+    <div class="split-stage">
+      <h3 id="split-demo-title" class="kt-title kt-slide-up" data-kt-split="chars">
+        Creative Web Expression For Modern Portfolio Sites
+      </h3>
+    </div>
+
+    <p style="margin-top: 24px;"></p>
+    <pre class="code" id="split-demo-code">&lt;h1 class="kt-title kt-slide-up" data-kt-split="chars"&gt;
+  Creative Web Expression For Modern Portfolio Sites
+&lt;/h1&gt;</pre>
+  </section>
+
+  <!-- ==================== React Demo ==================== -->
+  <section id="react">
+    <p class="section-label">React</p>
+    <h2 class="section-title">React Demo</h2>
+    <p class="section-lead">
+      <code>@kinetic-title/react</code> のコンポーネントで、propsから演出を指定できます。
+      <a href="react-demo/index.html" style="color: var(--accent);">→ 動作デモを開く</a>
+    </p>
+
+    <pre class="code">import { KineticTitle } from "@kinetic-title/react";
+import "@kinetic-title/react/styles.css";
+
+export default function Hero() {
+  return (
+    &lt;KineticTitle effect="glitch" size="xl" split="chars"&gt;
+      ERROR CITY
+    &lt;/KineticTitle&gt;
+  );
+}</pre>
+    <p class="react-note">SSR / Next.js (App Router) では Client Component として利用します。</p>
+  </section>
+
+  <!-- ==================== Use Cases ==================== -->
+  <section id="usecases">
+    <p class="section-label">Use Cases</p>
+    <h2 class="section-title">利用シーン別デモ</h2>
+    <p class="section-lead">タイトル演出は、サイトの世界観そのものを作ります。</p>
+
+    <div class="usecase">
+      <div class="usecase-stage stage-cinema">
+        <h3 id="uc-cinema" class="kt-title kt-cinema kt-xl kt-on-scroll">LAST TRAIN</h3>
+      </div>
+      <div class="usecase-meta">
+        <h3>映画LP — <code>kt-cinema</code></h3>
+        <button class="btn" onclick="KineticTitle.replay('#uc-cinema')">Replay</button>
+      </div>
+    </div>
+
+    <div class="usecase">
+      <div class="usecase-stage stage-gallery">
+        <h3 id="uc-gallery" class="kt-title kt-blur-in kt-lg kt-on-scroll">MEMORY ROOM</h3>
+      </div>
+      <div class="usecase-meta">
+        <h3>展示サイト — <code>kt-blur-in</code></h3>
+        <button class="btn" onclick="KineticTitle.replay('#uc-gallery')">Replay</button>
+      </div>
+    </div>
+
+    <div class="usecase">
+      <div class="usecase-stage stage-404">
+        <h3 id="uc-404" class="kt-title kt-glitch kt-lg kt-loop kt-on-scroll" style="--kt-duration: 2.4s;">404 NOT FOUND</h3>
+      </div>
+      <div class="usecase-meta">
+        <h3>404ページ — <code>kt-glitch kt-loop</code></h3>
+        <button class="btn" onclick="KineticTitle.replay('#uc-404')">Replay</button>
+      </div>
+    </div>
+
+    <div class="usecase">
+      <div class="usecase-stage stage-portfolio">
+        <h3 id="uc-portfolio" class="kt-title kt-letter kt-lg kt-on-scroll" data-kt-split>RYOGO WORKS</h3>
+      </div>
+      <div class="usecase-meta">
+        <h3>ポートフォリオ — <code>kt-letter</code></h3>
+        <button class="btn" onclick="KineticTitle.replay('#uc-portfolio')">Replay</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>KineticTitle.css — Titles that move like cinema. / MIT License</p>
+  </footer>
+
+  <script src="../dist/kinetic-title.js"></script>
+  <script>
+    KineticTitle.init();
+
+    // Split Demo: 分割タイプの切り替え
+    function setSplitMode(mode) {
+      var el = document.getElementById('split-demo-title');
+      KineticTitle.unsplit(el);
+      el.setAttribute('data-kt-split', mode);
+      KineticTitle.split(el, mode);
+      KineticTitle.replay(el);
+
+      document.querySelectorAll('[data-split-mode]').forEach(function (btn) {
+        btn.classList.toggle('is-active', btn.getAttribute('data-split-mode') === mode);
+      });
+      document.getElementById('split-demo-code').textContent =
+        '<h1 class="kt-title kt-slide-up" data-kt-split="' + mode + '">\n' +
+        '  Creative Web Expression For Modern Portfolio Sites\n' +
+        '</h1>';
+    }
+  </script>
+</body>
+</html>

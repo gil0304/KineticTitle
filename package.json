@@ -1,0 +1,67 @@
+{
+  "name": "kinetic-title",
+  "version": "1.0.0",
+  "description": "Titles that move like cinema. Webタイトルを、映像のように動かすCSS / JS / Reactライブラリ。",
+  "license": "MIT",
+  "author": "Ryogo",
+  "keywords": [
+    "css",
+    "animation",
+    "typography",
+    "title",
+    "heading",
+    "kinetic",
+    "text-animation",
+    "react"
+  ],
+  "main": "dist/kinetic-title.js",
+  "style": "dist/kinetic-title.css",
+  "types": "dist/kinetic-title.d.ts",
+  "unpkg": "dist/kinetic-title.min.js",
+  "jsdelivr": "dist/kinetic-title.min.js",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/kinetic-title.d.ts",
+      "style": "./dist/kinetic-title.css",
+      "default": "./dist/kinetic-title.js"
+    },
+    "./styles.css": "./dist/kinetic-title.css",
+    "./kinetic-title.css": "./dist/kinetic-title.css",
+    "./kinetic-title.min.css": "./dist/kinetic-title.min.css",
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.mjs",
+      "require": "./dist/react/index.cjs"
+    },
+    "./react/styles.css": "./dist/react/styles.css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "esbuild": "^0.28.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "typescript": "^6.0.3"
+  }
+}

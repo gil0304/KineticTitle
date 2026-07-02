@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KineticTitle — React Demo</title>
+  <link rel="stylesheet" href="../../dist/kinetic-title.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <!-- CDNからReactを読み込むため、表示にはインターネット接続が必要です -->
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@19",
+        "react/jsx-runtime": "https://esm.sh/react@19/jsx-runtime",
+        "react-dom/client": "https://esm.sh/react-dom@19/client"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <section>
+    <p class="section-label">React</p>
+    <h2 class="section-title">&lt;KineticTitle&gt; Demo</h2>
+    <p class="section-lead">
+      <code>dist/react/index.mjs</code> をそのまま import して動かしています。
+      <a href="../index.html" style="color: var(--accent);">← デモトップへ戻る</a>
+    </p>
+    <div id="root"></div>
+  </section>
+
+  <script type="module">
+    import React from "react";
+    import { createRoot } from "react-dom/client";
+    import { KineticTitle, KineticText, KineticHeading } from "../../dist/react/index.mjs";
+
+    const h = React.createElement;
+
+    function Example({ label, code, children }) {
+      return h("div", { className: "card", style: { marginBottom: "24px" } },
+        h("div", { className: "card-stage" }, children),
+        h("p", { className: "card-desc" }, label),
+        h("pre", { className: "code" }, code)
+      );
+    }
+
+    function App() {
+      return h(React.Fragment, null,
+        h(Example, {
+          label: "effect + size + split",
+          code: '<KineticTitle effect="glitch" size="lg" split="chars">\n  ERROR CITY\n</KineticTitle>'
+        }, h(KineticTitle, { effect: "glitch", size: "lg", split: "chars" }, "ERROR CITY")),
+
+        h(Example, {
+          label: "as で出力タグを変更",
+          code: '<KineticTitle as="h2" effect="slide-up" split="words">\n  My Portfolio Site\n</KineticTitle>'
+        }, h(KineticTitle, { as: "h2", effect: "slide-up", split: "words" }, "My Portfolio Site")),
+
+        h(Example, {
+          label: "onScroll — 表示領域に入ったら再生 (スクロールして確認)",
+          code: '<KineticTitle effect="cinema" onScroll once threshold={0.5}>\n  LAST TRAIN\n</KineticTitle>'
+        }, h(KineticTitle, { effect: "cinema", onScroll: true, once: true, threshold: 0.5 }, "LAST TRAIN")),
+
+        h(Example, {
+          label: "KineticHeading — level で h1〜h6 を指定",
+          code: '<KineticHeading level={3} effect="blur-in" delay={0.3}>\n  MEMORY ROOM\n</KineticHeading>'
+        }, h(KineticHeading, { level: 3, effect: "blur-in", delay: 0.3 }, "MEMORY ROOM")),
+
+        h(Example, {
+          label: "KineticText — インラインで使える span 版",
+          code: '<p>New work <KineticText effect="pop" loop>NEW</KineticText></p>'
+        }, h("p", { style: { fontSize: "1.4rem" } },
+          "New work ",
+          h(KineticText, { effect: "pop", style: { display: "inline-block", color: "#7c6cff" } }, "NEW")
+        ))
+      );
+    }
+
+    createRoot(document.getElementById("root")).render(h(App));
+  </script>
+</body>
+</html>

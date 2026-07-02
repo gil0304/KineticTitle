@@ -1,0 +1,327 @@
+/* KineticTitle.css デモページ用スタイル */
+
+:root {
+  --bg: #0a0a0f;
+  --bg-soft: #12121a;
+  --fg: #f2f2f5;
+  --fg-dim: #9a9aa8;
+  --accent: #7c6cff;
+  --line: #26262f;
+  --code-bg: #16161f;
+  --radius: 14px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  display: block;
+}
+
+section {
+  padding: 96px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  margin: 0 0 12px;
+}
+
+.section-lead {
+  color: var(--fg-dim);
+  max-width: 640px;
+  margin: 0 0 48px;
+}
+
+/* ---- Hero ---- */
+
+.hero {
+  min-height: 92vh;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 40%, rgba(124, 108, 255, 0.12), transparent),
+    var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero .kt-title {
+  font-weight: 700;
+}
+
+.hero-tagline {
+  margin-top: 24px;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--fg-dim);
+  letter-spacing: 0.12em;
+}
+
+.hero-nav {
+  margin-top: 48px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ---- ボタン ---- */
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 10px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+}
+
+.btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ---- Effect Gallery ---- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-stage {
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.card-stage .kt-title {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-name {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.card-class {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+.card-desc {
+  margin: 0;
+  color: var(--fg-dim);
+  font-size: 0.85rem;
+}
+
+/* ---- コード表示 ---- */
+
+pre.code {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: #c9c9da;
+}
+
+pre.code .tag { color: #8ab4ff; }
+pre.code .attr { color: #7ee2b8; }
+pre.code .str { color: #ffc98a; }
+
+/* ---- Scroll Demo ---- */
+
+.scroll-demo {
+  max-width: none;
+  padding: 0;
+}
+
+.scroll-block {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  padding: 24px;
+  text-align: center;
+}
+
+.scroll-block .kt-title {
+  font-weight: 700;
+}
+
+.scroll-block .hint {
+  color: var(--fg-dim);
+  font-size: 0.85rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ---- Split Demo ---- */
+
+.split-toggle {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.split-stage {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  padding: 48px 24px;
+  max-width: 620px;
+}
+
+.split-stage .kt-title {
+  font-size: clamp(1.6rem, 4.5vw, 2.8rem);
+  font-weight: 700;
+}
+
+/* ---- Use Cases ---- */
+
+.usecase {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+
+.usecase-stage {
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  text-align: center;
+}
+
+.usecase-stage .kt-title {
+  font-weight: 700;
+}
+
+.usecase-meta {
+  padding: 20px 24px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.usecase-meta h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.usecase-meta code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+.stage-cinema {
+  background: radial-gradient(ellipse 60% 60% at 50% 55%, #1a1a2e, #050508);
+}
+
+.stage-gallery {
+  background: #f4f2ee;
+  color: #1a1a1a;
+}
+
+.stage-404 {
+  background: #050505;
+  color: #e8fff6;
+}
+
+.stage-portfolio {
+  background: linear-gradient(160deg, #101018, #1c1030);
+}
+
+/* ---- React section ---- */
+
+.react-note {
+  color: var(--fg-dim);
+  font-size: 0.9rem;
+}
+
+/* ---- Footer ---- */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--fg-dim);
+  font-size: 0.85rem;
+}
