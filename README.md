@@ -19,8 +19,8 @@ npm install kinetic-title
 または CDN / 直接読み込み:
 
 ```html
-<link rel="stylesheet" href="https://cdn.example.com/kinetic-title.min.css">
-<script src="https://cdn.example.com/kinetic-title.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/kinetic-title@1/dist/kinetic-title.min.css">
+<script src="https://cdn.jsdelivr.net/npm/kinetic-title@1/dist/kinetic-title.min.js"></script>
 ```
 
 ## 基本の使い方 (CSSのみ)

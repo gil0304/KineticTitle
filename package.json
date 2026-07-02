@@ -4,6 +4,14 @@
   "description": "Titles that move like cinema. Webタイトルを、映像のように動かすCSS / JS / Reactライブラリ。",
   "license": "MIT",
   "author": "Ryogo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gil0304/KineticTitle.git"
+  },
+  "homepage": "https://github.com/gil0304/KineticTitle#readme",
+  "bugs": {
+    "url": "https://github.com/gil0304/KineticTitle/issues"
+  },
   "keywords": [
     "css",
     "animation",
